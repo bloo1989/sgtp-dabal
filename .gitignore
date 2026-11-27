@@ -1,0 +1,23 @@
+.neon
+node_modules/
+.env.local
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Build files
+.next/
+out/
+dist/
+coverage/
+
+# Deployment
+.vercel/
+
+# Logs
+*.log
+npm-debug.log*
+# TypeScript cache
+*.tsbuildinfo

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="49" fill="#0a0a0a"/>
+  <polygon fill="#eab308" points="50,6 54.92,31.65 72,11.89 63.44,36.56 88.11,28 68.35,45.08 94,50 68.35,54.92 88.11,72 63.44,63.44 72,88.11 54.92,68.35 50,94 45.08,68.35 28,88.11 36.56,63.44 11.89,72 31.65,54.92 6,50 31.65,45.08 11.89,28 36.56,36.56 28,11.89 45.08,31.65"/>
+  <path d="M42 52 L15 20 L24 13 L50 44 Z" fill="#0a0a0a"/>
+  <path d="M15 20 L9 36 L17 38 L21 23 Z" fill="#0a0a0a"/>
+  <path d="M9 36 L3 49 L17 46 L14 39 Z" fill="#0a0a0a"/>
+  <rect x="48" y="32" width="20" height="18" rx="2" fill="#0a0a0a"/>
+  <rect x="52" y="36" width="10" height="8" rx="1" fill="#eab308"/>
+  <rect x="34" y="49" width="38" height="13" rx="2" fill="#0a0a0a"/>
+  <rect x="64" y="42" width="4" height="7" fill="#0a0a0a"/>
+  <rect x="24" y="61" width="54" height="15" rx="7.5" fill="#0a0a0a"/>
+  <circle cx="35" cy="68.5" r="3.8" fill="#eab308"/>
+  <circle cx="51" cy="68.5" r="3.8" fill="#eab308"/>
+  <circle cx="67" cy="68.5" r="3.8" fill="#eab308"/>
+</svg>
