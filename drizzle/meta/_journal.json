@@ -8,6 +8,13 @@
       "when": 1795801850104,
       "tag": "0000_panoramic_wolfpack",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795852374319,
+      "tag": "0001_add-user-is-active",
+      "breakpoints": true
     }
   ]
 }

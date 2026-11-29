@@ -7,13 +7,14 @@ import {
   Pencil, Trash2, X, TrendingUp, TrendingDown, Banknote, CalendarDays,
   Printer, Download, RefreshCw, CheckCircle2, AlertTriangle, Clock,
   FileText, Phone, Mail, MapPin, Tractor, Wrench, CircleDollarSign,
-  ArrowUpRight, ArrowDownRight, Receipt, LogOut, KeyRound, ShieldCheck, DatabaseBackup, Loader2,
+  ArrowUpRight, ArrowDownRight, Receipt, LogOut, KeyRound, ShieldCheck, DatabaseBackup, Loader2, UserCog,
 } from "lucide-react";
 import { Logo, LogoMark } from "@/components/Logo";
+import UserManagement from "@/components/UserManagement";
 import { formatAr, formatDate, todayISO, nbJours } from "@/lib/format";
 
 // ─── Types ──────────────────────────────────────────────────────────────────
-type View = "dashboard" | "clients" | "engins" | "locations" | "caisse";
+type View = "dashboard" | "clients" | "engins" | "locations" | "caisse" | "users";
 
 interface Client { id: number; nom: string; telephone: string; email: string; adresse: string; createdAt: string | null }
 interface Engin { id: number; nom: string; type: string; reference: string; tarifJournalier: number; statut: string; createdAt: string | null }
@@ -208,6 +209,9 @@ export default function Home() {
     { id: "engins", label: "Engins", icon: <Truck size={19} />, badge: engins.length },
     { id: "locations", label: "Locations", icon: <ClipboardList size={19} />, badge: locationsEnCours.length },
     { id: "caisse", label: "Caisse", icon: <Wallet size={19} /> },
+    ...(stats?.user?.role === "admin"
+      ? [{ id: "users" as View, label: "Gestion des utilisateurs", icon: <UserCog size={19} /> }]
+      : []),
   ];
 
   const titres: Record<View, string> = {
@@ -216,6 +220,7 @@ export default function Home() {
     engins: "Parc d'engins",
     locations: "Locations en cours & historique",
     caisse: "Entrées & sorties de caisse",
+    users: "Gestion des utilisateurs",
   };
 
   return (
@@ -374,6 +379,10 @@ export default function Home() {
                     onNewLocation={() => setLocationModal("new")}
                     onNewMouvement={() => setMouvementModal(true)}
                   />
+                )}
+
+                {view === "users" && stats.user.role === "admin" && (
+                  <UserManagement />
                 )}
 
                 {view === "clients" && (

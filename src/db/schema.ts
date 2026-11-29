@@ -1,13 +1,26 @@
-import { pgTable, serial, text, integer, timestamp, date, boolean } from "drizzle-orm/pg-core";
+
+import {
+  pgTable,
+  serial,
+  text,
+  integer,
+  timestamp,
+  date,
+  boolean,
+} from "drizzle-orm/pg-core";
 
 // ─── Utilisateurs (accès à l'application) ───────────────────────────────────
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   username: text("username").notNull().unique(),
   nom: text("nom").notNull().default(""),
-  passwordHash: text("password_hash").notNull(), // scrypt$sel$empreinte — jamais le mot de passe en clair
+  passwordHash: text("password_hash").notNull(),
   role: text("role").notNull().default("admin"), // admin | comptable | lecture
   mustChangePassword: boolean("must_change_password").notNull().default(true),
+
+  // Nouveau : activation / désactivation des comptes
+  isActive: boolean("is_active").notNull().default(true),
+
   lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),
 });
@@ -40,7 +53,7 @@ export const engins = pgTable("engins", {
   type: text("type").notNull().default("Engin"),
   reference: text("reference").notNull().default(""),
   tarifJournalier: integer("tarif_journalier").notNull().default(0),
-  statut: text("statut").notNull().default("disponible"), // disponible | en_location | maintenance
+  statut: text("statut").notNull().default("disponible"),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),
 });
 
@@ -57,14 +70,14 @@ export const locations = pgTable("locations", {
   dateFin: date("date_fin", { mode: "string" }).notNull(),
   montantTotal: integer("montant_total").notNull().default(0),
   avance: integer("avance").notNull().default(0),
-  statut: text("statut").notNull().default("en_cours"), // en_cours | terminee | annulee
+  statut: text("statut").notNull().default("en_cours"),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),
 });
 
 // ─── Mouvements de caisse (entrées / sorties) ───────────────────────────────
 export const mouvements = pgTable("mouvements", {
   id: serial("id").primaryKey(),
-  type: text("type").notNull(), // entree | sortie
+  type: text("type").notNull(),
   montant: integer("montant").notNull(),
   motif: text("motif").notNull().default(""),
   categorie: text("categorie").notNull().default("Divers"),
@@ -72,6 +85,7 @@ export const mouvements = pgTable("mouvements", {
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),
 });
 
+// ─── Types TypeScript ───────────────────────────────────────────────────────
 export type Client = typeof clients.$inferSelect;
 export type Engin = typeof engins.$inferSelect;
 export type LocationRow = typeof locations.$inferSelect;
